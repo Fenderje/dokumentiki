@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+  /* Базовый сброс: на claude.ai его добавляла платформа, здесь задаём сами */
+  :root {
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body { margin: 0; font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<title>Четвёртая подборка партнёрщиков</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@700&display=swap">
+<style>
+  /* Четвёртый этап: первая подборка, собранная под разделённую роль */
+  :root {
+    --bg: #1C1C1C; --surface: #242424; --surface-2: #2E2E2E; --line: #3A3A3A;
+    --fg: #F2F2F3; --muted: #9A9A9E; --accent: #FF7545; --accent-soft: rgba(255, 117, 69, .14);
+    --good: #4FBF8B; --warn: #E8B84B; --bad: #E06A5A; --bar-off: #3A3A3A;
+    --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --hand: "Caveat", "Inter", cursive;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #EEEFF5; --surface: #FFFFFF; --surface-2: #F4F5F9; --line: #DFE0E8;
+      --fg: #1C1C1C; --muted: #6B6C76; --accent: #E85A28; --accent-soft: rgba(232, 90, 40, .12);
+      --good: #2E9B6A; --warn: #B88A1C; --bad: #C84A38; --bar-off: #DFE0E8;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #EEEFF5; --surface: #FFFFFF; --surface-2: #F4F5F9; --line: #DFE0E8;
+    --fg: #1C1C1C; --muted: #6B6C76; --accent: #E85A28; --accent-soft: rgba(232, 90, 40, .12);
+    --good: #2E9B6A; --warn: #B88A1C; --bad: #C84A38; --bar-off: #DFE0E8;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .wrap {
+    max-width: 1180px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 56px;
+  }
+
+  header { padding-block: 8px 0; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  h1 { font-size: clamp(28px, 5.4vw, 46px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; max-width: 18ch; }
+  .lede { color: var(--muted); max-width: 66ch; margin: 0; font-size: 16px; }
+  .lede strong { color: var(--fg); font-weight: 600; }
+  .curve { display: block; width: 100%; height: 10px; margin: 26px 0 0; overflow: visible; }
+
+  .stats { display: grid; gap: 10px; margin: 26px 0 0; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; min-width: 0; }
+  .stat b { display: block; font-size: 28px; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .stat.is-good b { color: var(--good); }
+  .stat.is-accent b { color: var(--accent); }
+
+  .section { margin-top: 38px; }
+  .section > h2 { font-size: clamp(19px, 3vw, 24px); font-weight: 700; letter-spacing: -.015em; margin: 0 0 8px; text-wrap: balance; }
+  .section > p.sub { color: var(--muted); max-width: 72ch; margin: 0 0 18px; font-size: 14.5px; }
+
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 17px 19px; }
+  .card h3 { margin: 0 0 6px; font-size: 14.5px; font-weight: 700; letter-spacing: -.005em; }
+  .card h3::before { content: "— "; color: var(--accent); }
+  .card p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+  .card p:last-child { margin: 0; }
+  .card p strong { color: var(--fg); font-weight: 600; }
+
+  .callout { background: var(--surface); border: 1px solid var(--accent); border-left-width: 4px; border-radius: 20px; padding: 18px 20px; margin: 16px 0 0; }
+  .callout p { margin: 0 0 10px; }
+  .callout p:last-child { margin: 0; }
+
+  .wlist { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 4px; }
+  .wlist div { min-width: 0; }
+  .wlist b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+  .wlist b i { font-style: normal; color: var(--accent); }
+  .wlist p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  .legend { display: grid; gap: 8px; margin: 18px 0 0; }
+  .legend div { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; font-size: 13.5px; color: var(--muted); }
+  .legend b { color: var(--fg); font-weight: 600; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end; margin: 34px 0 16px; }
+  .group { min-width: 0; }
+  .group > p { margin: 0 0 7px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; font-size: 13px; font-weight: 500; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 20px; padding: 7px 14px; cursor: pointer; transition: .15s; }
+  .chip:hover { border-color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .tablecard { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; overflow: hidden; }
+  .scroller { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 820px; }
+  thead th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+  thead th.num { text-align: right; }
+  tbody td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: var(--surface-2); }
+  tr.row.open td { background: var(--accent-soft); }
+  .who { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .rank { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+  tr.row.t-A .rank { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .who-text { min-width: 0; }
+  .who-text b { display: block; font-weight: 600; font-size: 14.5px; }
+  .who-text span { display: block; font-size: 12.5px; color: var(--muted); }
+  .flagmark { color: var(--warn); font-weight: 600; font-style: normal; }
+  .cvlink { font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; border-bottom: 1px solid transparent; }
+  .cvlink:hover { border-bottom-color: currentColor; }
+  .cvlink:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .money { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); font-style: italic; }
+  .score { text-align: right; white-space: nowrap; }
+  .score b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .score i { font-style: normal; font-size: 12px; color: var(--muted); }
+  .tier { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; font-size: 12px; font-weight: 700; }
+  .tier.A { background: var(--good); color: #0d1f17; }
+  .tier.B { background: var(--warn); color: #231c05; }
+  .tier.C { background: var(--bar-off); color: var(--muted); }
+  .chev { color: var(--muted); font-size: 12px; transition: transform .18s; display: inline-block; }
+  tr.row.open .chev { transform: rotate(90deg); color: var(--accent); }
+
+  tr.detail > td { padding: 0; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .panel { padding: 18px 16px 22px; display: grid; gap: 18px; }
+  @media (min-width: 760px) { .panel { grid-template-columns: 1fr 290px; align-items: start; } }
+  .verdict { margin: 0 0 14px; font-size: 15px; }
+  .block { margin: 0 0 14px; }
+  .block h4 { margin: 0 0 5px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .block p { margin: 0; font-size: 13.5px; }
+  .block.warn { background: var(--bg); border: 1px solid var(--warn); border-radius: 20px; padding: 13px 15px; }
+  .block.warn h4 { color: var(--warn); }
+  .pm { display: grid; gap: 14px; }
+  @media (min-width: 560px) { .pm { grid-template-columns: 1fr 1fr; } }
+  .pm h4 { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .pm .p h4 { color: var(--good); }
+  .pm .m h4 { color: var(--bad); }
+  .pm ul { margin: 0; padding-left: 17px; }
+  .pm li { margin-bottom: 5px; font-size: 13.5px; }
+  .pm li::marker { color: var(--muted); }
+  .bars { display: grid; gap: 8px; }
+  .bars > p { margin: 0 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .bar { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .bar span { font-size: 12.5px; color: var(--muted); }
+  .seg { display: flex; gap: 3px; }
+  .seg i { width: 13px; height: 6px; border-radius: 3px; background: var(--bar-off); }
+  .seg i.on { background: var(--accent); }
+  .cvbtn { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: 20px; padding: 7px 14px; transition: .15s; }
+  .cvbtn:hover { background: var(--accent-soft); }
+  .note { font-family: var(--hand); font-size: 20px; color: var(--accent); line-height: 1.25; margin: 16px 0 0; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; max-width: 80ch; }
+  footer p { margin: 0 0 8px; }
+  footer p:last-child { margin: 0; }
+  .empty { padding: 34px 18px; text-align: center; color: var(--muted); font-size: 14px; }
+</style>
+<style>
+  /* Навигация между страницами — добавляется только в версии для сайта */
+  .sitenav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .sitenav a, .sitenav span {
+    font-size: 13px; font-weight: 500; line-height: 1.2;
+    padding: 8px 14px; border-radius: 20px; border: 1px solid var(--line);
+    text-decoration: none; display: inline-block; transition: .15s;
+  }
+  .sitenav a { color: var(--accent); background: var(--surface); }
+  .sitenav a:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .sitenav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sitenav span { color: var(--fg); background: var(--accent-soft); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sitenav" aria-label="Страницы подбора"><a href="../">← Все этапы</a><a href="../step-1/">Этап 1 · 17</a><a href="../step-2/">Этап 2 · 6</a><a href="../step-3/">Этап 3 · 13</a><span aria-current="page">Этап 4 · 9</span><a href="../hunter-role/">Поиск партнёров · 36</a></nav>
+  <header>
+    <p class="eyebrow">Звонок · подбор партнёрского менеджера · этап 4 · декабрь 2026</p>
+    <h1>Девять резюме на поиск партнёров</h1>
+    <p class="lede">Разбор резюме, которые кадровое агентство прислало на четвёртом этапе подбора. По каждому кандидату — оценка по четырём критериям, вердикт, сильные стороны, риски и ссылка на само резюме. Это <strong>первая подборка, собранная уже под разделённую роль</strong>, и по качеству она заметно лучше прошлых: пятеро из девяти попали в приоритет A. Разборы предыдущих этапов — по ссылкам в шапке.</p>
+    <svg class="curve" viewBox="0 0 1180 10" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8 C 260 8, 300 2, 560 2 S 920 8, 1180 3" fill="none" stroke="#FF7545" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </header>
+
+  <div class="stats">
+    <div class="stat is-good"><b id="s-a">5</b><span>приоритет A — звать первыми</span></div>
+    <div class="stat is-accent"><b id="s-b">2</b><span>приоритет B — запасной эшелон</span></div>
+    <div class="stat"><b id="s-c">2</b><span>приоритет C — не под эту роль</span></div>
+    <div class="stat"><b>0 из 9</b><span>назвали ожидания по деньгам</span></div>
+  </div>
+
+  <section class="section">
+    <h2>Кого ищем</h2>
+    <p class="sub">Короткая сводка, чтобы страницу можно было читать без дополнительных вводных.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Роль разделена надвое</h3>
+        <p>Раньше искали одного человека на всю партнёрскую работу — и поиск, и развитие. В ноябре решили, что один обе половины не осилит, и разделили: <strong>поисковик находит партнёров и доводит до подписания</strong>, аккаунт-менеджер потом подключает, обучает и развивает.</p>
+        <p>Сейчас ищем первого. По характеру работы это продажник, а не развивальщик отношений.</p>
+      </div>
+      <div class="card">
+        <h3>Начинаем с Делофона</h3>
+        <p>Партнёрское направление ведёт Паша Рябченков, и качать партнёрку начинаем с Делофона: продукт только запустили, входящих заявок пока мало, поэтому продажи через партнёров пробуем как гипотезу.</p>
+        <p><strong>Звонок при этом не отменяется</strong> — партнёрам предлагаем оба продукта, и партнёрку Звонка тоже развиваем. Но ближайшая задача нового человека — массовый холодный поиск под Делофон.</p>
+      </div>
+      <div class="card">
+        <h3>Партнёр — это один человек</h3>
+        <p>Не агентство на десять сотрудников, а специалист-одиночка или микро-контора: маркетолог, авитолог, специалист по Wildberries, индивидуальный интегратор.</p>
+        <p>Линия Делофона стоит 3000 ₽ в месяц, типичный клиент берёт от одной до пяти. Доход с одного партнёра маленький — значит, нужен большой пул, сотни холодных касаний и постоянная проверка гипотез по сегментам.</p>
+      </div>
+      <div class="card">
+        <h3>Пример гипотезы и главный риск</h3>
+        <p>Как это выглядит на практике: найти на Авито интеграторов, которые настраивают бизнесу телефонию и ИИ, и предложить им продавать Делофон. Таких сегментов надо перебрать много.</p>
+        <p><strong>Риск, который держим в голове:</strong> опытный партнёрщик на массовом холодном аутриче может быстро выгореть. Поэтому привычка к крупным партнёрам и титул руководителя в оценке скорее минус, чем плюс.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Как считалось</h2>
+    <p class="sub">Четыре критерия, оценка от 1 до 5 по тексту резюме. Итог — взвешенная сумма, приведённая к десятибалльной шкале. Те же критерии, что и в сводном рейтинге по всем этапам, но под «мелким партнёром» здесь понимается специалист-одиночка, а не агентство.</p>
+    <div class="wlist">
+      <div>
+        <b>Холодный аутрич потоком <i>× 3</i></b>
+        <p>Сотни касаний, а не десятки: звонки, свои источники контактов, инструменты сбора баз, цифры по конверсии из касания во встречу. Работа по готовой базе и входящий поток оценку понижают.</p>
+      </div>
+      <div>
+        <b>Мелкий партнёр и короткий цикл <i>× 3</i></b>
+        <p>Работал ли человек с микро-бизнесом и одиночками при подписании за дни — или с крупными партнёрами при цикле в месяцы. Тендеры, пилоты и чеки в миллионы оценку понижают.</p>
+      </div>
+      <div>
+        <b>Продажная хватка <i>× 2</i></b>
+        <p>Выполнение плана в цифрах, конверсии, отработка возражений, доведение до подписания. Учитывается и способность продать партнёру более сложный Звонок, а не только Делофон.</p>
+      </div>
+      <div>
+        <b>Личный вклад <i>× 2</i></b>
+        <p>Делал руками сам или руководил теми, кто делал. Человек выходит в поле один, с контролем цифр раз в неделю, поэтому управленческий трек оценку понижает.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <div><span class="tier A">A</span><span><b>От 8,0 — звать первыми.</b> Опыт прямо ложится на задачу, в резюме есть цифры, а не общие слова.</span></div>
+      <div><span class="tier B">B</span><span><b>От 6,5 до 7,9 — запасной эшелон.</b> Половина нужного опыта есть, вторая под вопросом. Смотреть, если из группы A никто не дойдёт.</span></div>
+      <div><span class="tier C">C</span><span><b>Ниже 6,5 — не под эту роль.</b> Другой тип партнёрской работы или нет подтверждений холодного поиска.</span></div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <div class="group">
+      <p>Приоритет</p>
+      <div class="chips" id="f-tier">
+        <button class="chip" type="button" data-v="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-v="A" aria-pressed="false">A</button>
+        <button class="chip" type="button" data-v="B" aria-pressed="false">B</button>
+        <button class="chip" type="button" data-v="C" aria-pressed="false">C</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tablecard">
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Кандидат</th>
+            <th scope="col">Резюме</th>
+            <th scope="col">Ожидания</th>
+            <th scope="col" class="num">Итог</th>
+            <th scope="col">Приоритет</th>
+            <th scope="col"><span aria-hidden="true">&nbsp;</span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>Под этот фильтр никто не попадает.</div>
+  </div>
+
+  <p class="note">Строку можно развернуть — внутри вердикт, подтверждения по холоду и массовости, плюсы и риски.</p>
+
+  <footer>
+    <p>Резюме обезличены агентством: кандидаты идут под кодами cv1–cv9. Нумерация своя у каждого этапа и между этапами не пересекается — cv4 этого этапа и cv4 третьего это разные люди. Ссылки ведут в папку Google Drive с PDF-резюме; у кого нет доступа к папке, у того откроются оценки, но не сами резюме.</p>
+    <p>Ожиданий по деньгам нет ни у кого из девяти — их стоит запросить у агентства до назначения встреч. Оценки выставлены по тексту резюме, без интервью и рекомендаций: они показывают, кого звать первым, а не кого брать.</p>
+    <p>Контекст про Делофон и профиль партнёра взят из записи внутренней встречи от 27 ноября: читалась вкладка с итогами встречи, дословная расшифровка не открывалась, поэтому формулировки переданы в пересказе.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+ {
+  "code": "CV7",
+  "role": "Менеджер по работе с партнёрами",
+  "company": "DVC-Consulting · ранее Neverend, Сиб-Энерго",
+  "pay": "не указаны",
+  "hunting": 5,
+  "mass": 5,
+  "sales": 4.5,
+  "solo": 5,
+  "verdict": "Самое точное совпадение с тем, что описано в видео: холодный поиск микро-партнёров, воронка в неделю и подписания десятками. Сегменты у него — бухгалтеры, юристы, финансовые консультанты, аудиторы и бизнес-клубы, то есть ровно тот калибр одиночек и мелких контор, который нужен Делофону.",
+  "ev": "Холодный поиск партнёров прописан отдельным пунктом обязанностей, и под ним стоит воронка в цифрах: восемь встреч в неделю, три-четыре подписанных договора, срок подписания — как правило в течение недели.",
+  "mass_note": "Подписывал 14–15 партнёров в месяц при плане восемь — почти вдвое выше личного плана. Цикл сделки неделя. В онлайн-школе до этого привёл более 300 клиентов с конверсией 40% из звонка в оплату. По темпу и калибру партнёра это лучший результат выборки.",
+  "plus": [
+   "14–15 подписанных партнёров в месяц при плане 8 — почти двукратное перевыполнение",
+   "Воронка холодного поиска в цифрах: 8 встреч в неделю, 3–4 договора, подписание за неделю",
+   "Сегменты партнёров — бухгалтеры, юристы, финконсультанты, аудиторы, бизнес-клубы: микро-бизнес и одиночки",
+   "Сегментировал подписанных по скорости передачи лидов и честно пишет, что лиды дали около 60%",
+   "В онлайн-школе 300+ клиентов, конверсия 40% из звонка в оплату, план 130%",
+   "Работал в amoCRM и Битрикс24, писал скрипты продаж и обучал стажёров"
+  ],
+  "risks": [
+   "На текущем месте всего год, до этого частая смена",
+   "Резюме с опечатками и местами сбитой нумерацией — вопрос к аккуратности",
+   "Заметная часть опыта в Neverend — программы лояльности и удержание, то есть работа аккаунт-менеджера",
+   "Ожидания по деньгам в резюме не названы"
+  ],
+  "score": 9.8,
+  "tier": "A"
+ },
+ {
+  "code": "CV4",
+  "role": "Менеджер по продажам",
+  "company": "ООО «Виджет» — Zvonobot.ru и p1sms.ru",
+  "pay": "не указаны",
+  "flag": "Работает у прямого конкурента: Zvonobot — сервис автоматических и голосовых звонков. Это отдельный разговор про NDA, неконкуренцию и этику переманивания, и решать его надо до собеседования, а не после.",
+  "hunting": 4.5,
+  "mass": 5,
+  "sales": 4.5,
+  "solo": 4.5,
+  "verdict": "Семь лет продаёт ровно наш продукт малому бизнесу потоком: около 150 активных клиентов в месяц и порядка восьми тысяч за всё время. Рынок автозвонков знает изнутри, проверяет гипотезы по сегментам и сам собирает AI-агентов для поиска клиентов. И при этом работает у прямого конкурента.",
+  "ev": "Холодные и тёплые продажи названы прямо: звонки, поиск клиентов в Telegram, рассылки. Отдельно — конференции по affiliate-маркетингу, откуда приводит клиентов, и собственные AI-агенты для поиска. Инструменты: Битрикс24, amoCRM, ежедневно Claude, ChatGPT, Codex, Grok.",
+  "mass_note": "Около 150 активных клиентов в месяц и около 8000 за семь лет — самый массовый опыт выборки. Работает и с малым бизнесом (фитнес, салоны красоты, медцентры, обучение, стройка), и с крупными. С нуля запустил продажи в Казахстане, Беларуси и Узбекистане.",
+  "plus": [
+   "Семь лет продаёт автозвонки и SMS-рассылки — продукт и рынок объяснять не придётся вовсе",
+   "150 активных клиентов в месяц, около 8000 за всё время: поток и мелкий чек в чистом виде",
+   "Малый бизнес как основной сегмент: фитнес, салоны, медцентры, обучение, стройка",
+   "Сам делает AI-агентов для поиска клиентов и ежедневно работает с нейросетями — прямо отвечает на задачу про гипотезы и массовый поиск",
+   "Проводит кастдев и проверяет гипотезы по новым сегментам и каналам",
+   "Запустил с нуля продажи в трёх странах, приводит клиентов с профильных конференций"
+  ],
+  "risks": [
+   "Прямой конкурент: вопросы NDA, неконкуренции и репутации нужно снять до первой встречи",
+   "Ищет удалённую работу, а у нас офис в Москве или Казани",
+   "Семь лет на одном месте в одной должности — вопрос про амбиции и готовность к перестройке",
+   "План выполняет примерно в 90% месяцев — честно, но ниже, чем у верхних кандидатов",
+   "Периодически замещает руководителя отдела — уточнить, куда он целится"
+  ],
+  "score": 9.3,
+  "tier": "A"
+ },
+ {
+  "code": "CV1",
+  "role": "Senior Business Development Manager",
+  "company": "Nielsen · ранее OpenService (iiko, HoReCa)",
+  "pay": "не указаны",
+  "hunting": 4.5,
+  "mass": 3.5,
+  "sales": 5,
+  "solo": 5,
+  "verdict": "Сильнейший продажник выборки по цифрам и единственный, кто приводит конверсии по этапам холодной воронки. В OpenService работал ровно в нужном режиме — поток мелких ресторанных концепций с планом в десять компаний в месяц. Но последние полтора года в Nielsen это enterprise с чеком под десять миллионов.",
+  "ev": "«Холодные продажи без входящих лидов» вынесено в ключевые компетенции. С нуля сформировал пайп из 60+ компаний. В OpenService названы конверсии: 12% из холодного контакта в демонстрацию и 35% из демонстрации в контракт.",
+  "mass_note": "В OpenService месячный план — десять привлечённых компаний и три сделки, за период 78+ сделок, клиенты — единичные ресторанные концепции с чеком 500–680 тысяч. Это поток и мелкий бизнес. В Nielsen всё наоборот: X5, Магнит, Mercury Retail, чек 8–9,6 млн, тендеры по 44 и 223-ФЗ.",
+  "plus": [
+   "Единственный, кто называет конверсии по этапам холодной воронки, а не только итоги",
+   "План 120% и 118% на двух местах подряд, 40 млн при плане 30",
+   "В OpenService — поток мелких клиентов: 10 привлечённых компаний в месяц, 78+ сделок",
+   "Сократил цикл сделки на 40% за счёт сценариев квалификации",
+   "Опыт работы с малым бизнесом в HoReCa: аудиты заведений, разговор с собственником на его языке"
+  ],
+  "risks": [
+   "Последние полтора года — enterprise с чеком под 10 млн и тендерами, от мелкого чека отвык",
+   "Цикл сделки 1–3 месяца против нужной недели",
+   "Свободен с июня 2026 — выяснить причину перерыва",
+   "Ожидания по деньгам не названы"
+  ],
+  "score": 8.8,
+  "tier": "A"
+ },
+ {
+  "code": "CV2",
+  "role": "Business Development Manager",
+  "company": "Плати по миру · ранее CloudPayments, Альфа-Банк",
+  "pay": "не указаны",
+  "hunting": 4.5,
+  "mass": 4,
+  "sales": 5,
+  "solo": 3,
+  "verdict": "Массовый холодный обзвон малого бизнеса в банке — самый близкий к нашему режим работы, плюс стабильные перевыполнения на трёх местах подряд. Главная оговорка: он дважды становился руководителем и сейчас снова тимлид, а нам нужен человек, который сам снимает трубку.",
+  "ev": "Холодный поиск указан на всех трёх коммерческих местах. В Альфа-Банке — привлечение юрлиц с оборотом 20–500 млн через холодный поиск и переговоры с собственниками, в CloudPayments — полный цикл от холодного поиска до интеграции.",
+  "mass_note": "В CloudPayments 3–5 новых клиентов в месяц, в Альфа-Банке массовый сегмент малого бизнеса. Сейчас привлекает партнёров в сегментах путешествий, eSIM-сервисов и рекламных агентств. Чек при этом средний, а не микро: клиенты с оборотом от 20 до 150 млн.",
+  "plus": [
+   "KPI 140%+ в Альфа-Банке, по отдельным продуктам 200–300%, в CloudPayments план 130%+",
+   "3–5 новых клиентов в месяц на холодном поиске",
+   "Массовый сегмент малого бизнеса в банке — привычка к обзвону и отказам",
+   "Выстроил CRM B2B-направления с нуля на текущем месте",
+   "Использует Claude Code для автоматизации работы направления"
+  ],
+  "risks": [
+   "Дважды руководитель: отдел из 7 человек в Альфа-Банке и сейчас тимлид команды из 4",
+   "На текущем месте всего 3 месяца, до этого 1,5 года — трек дробный",
+   "Партнёрский опыт только последние три месяца, до этого прямые продажи",
+   "Чек клиентов на порядок выше нашего: обороты 50–150 млн против трёх тысяч за линию"
+  ],
+  "score": 8.3,
+  "tier": "A"
+ },
+ {
+  "code": "CV8",
+  "role": "Менеджер по работе с партнёрами",
+  "company": "АТОЛ · ранее Левобережный банк",
+  "pay": "не указаны",
+  "hunting": 4,
+  "mass": 3.5,
+  "sales": 4,
+  "solo": 5,
+  "verdict": "Честный холодный обзвон малого бизнеса в банке и год продаж облачных касс и эквайринга мелким юрлицам — режим работы знакомый. Но партнёрский опыт у неё про крупных: банк из топ-3 и крупнейшая IT-компания, то есть единичные тяжёлые интеграции.",
+  "ev": "В Левобережном банке прямо указаны холодные звонки и выезды на встречи с малым и средним бизнесом. Стала лучшим менеджером по привлечению по Сибирскому округу и заняла третье место по числу подписанных договоров эквайринга за год.",
+  "mass_note": "Год продавала облачные кассы и интернет-эквайринг юрлицам с оборотом от миллиона в месяц — привлекла, по её словам, большое количество компаний. Это массовый мелкий сегмент. А вот партнёрская часть — два крупных имени, без числа подписанных партнёров.",
+  "plus": [
+   "Холодные звонки и выезды к МСБ, лучший менеджер по привлечению в Сибирском округе",
+   "Год продаж облачных касс и эквайринга мелким юрлицам — наш калибр клиента",
+   "Масштабировала поток лидов от партнёра вдвое — умеет растить уже подключённых",
+   "Прошла путь от продаж к партнёрскому направлению внутри одной компании"
+  ],
+  "risks": [
+   "Партнёрский опыт — единичные крупные: банк из топ-3 и крупная IT-компания, числа подписанных нет",
+   "Коммерческого стажа около трёх с половиной лет, до 2023 года преподавала английский",
+   "Ни одной цифры по количеству привлечённых партнёров",
+   "Ожидания по деньгам не названы"
+  ],
+  "score": 8.1,
+  "tier": "A"
+ },
+ {
+  "code": "CV9",
+  "role": "Senior New Business Manager",
+  "company": "Лига Героев · ранее Artox Media, Lerna",
+  "pay": "не указаны",
+  "hunting": 4,
+  "mass": 2,
+  "sales": 4.5,
+  "solo": 4.5,
+  "verdict": "Шесть лет внутри рекламных агентств — он знает мир наших будущих партнёров с той стороны стола, и это редкий плюс. Но продавал он агентские проекты с бюджетами от пятнадцати до трёхсот миллионов через тендеры, то есть ровно противоположный режим.",
+  "ev": "Поиск и привлечение новых холодных клиентов указаны прямо. Сам настраивал рекламу в Яндекс Директе и применял ботов для поиска контактов, собрал собственную базу более 1200 контактов среди CEO, CMO и бренд-директоров.",
+  "mass_note": "Бюджеты от 15 до 300 млн за проект, тендеры полного цикла, годовые контракты. Это штучные тяжёлые сделки с длинным циклом — самый дальний от массового подхода профиль среди верхней половины выборки.",
+  "plus": [
+   "Шесть лет в рекламных агентствах — понимает экономику агентства и как оно зарабатывает",
+   "Собственная база 1200+ контактов среди ЛПР в маркетинге",
+   "Сам настраивал рекламу и применял ботов для поиска контактов — инструментальная самостоятельность",
+   "Регулярно выполнял и перевыполнял план, запускал новые продукты агентства с нуля",
+   "Использует Claude и ChatGPT в ежедневной работе"
+  ],
+  "risks": [
+   "Бюджеты 15–300 млн и тендеры — противоположность мелкому чеку и короткому циклу",
+   "Опыт продажи агентских услуг, а не вербовки партнёров в чужую программу",
+   "Партнёрская работа в резюме названа, но без цифр по привлечённым партнёрам",
+   "Свободен с ноября 2026"
+  ],
+  "score": 7.2,
+  "tier": "B"
+ },
+ {
+  "code": "CV6",
+  "role": "Заместитель начальника отдела продаж",
+  "company": "Robokassa · ранее Сбербанк",
+  "pay": "не указаны",
+  "hunting": 3.5,
+  "mass": 3,
+  "sales": 4,
+  "solo": 3,
+  "verdict": "Единственный, кто приводит цифру по конверсии исходящих продаж и её росту вчетверо, плюс почти четыре года в банке на активном привлечении. Но должность заместителя начальника отдела и переработка скриптов для команды говорят, что он давно работает не только руками.",
+  "ev": "Исходящие продажи названы прямо, с ростом конверсии с 5% до 20% за счёт переработки скриптов и регламентов работы команды. Отдельных источников поиска и инструментов сбора баз в резюме нет.",
+  "mass_note": "Партнёры и клиенты — медийные проекты, госсектор, инфобизнес и онлайн-сервисы с совокупным оборотом сопровождаемого портфеля свыше 100 млн в месяц. Это средний и крупный сегмент, не микро-партнёры.",
+  "plus": [
+   "Рост конверсии исходящих продаж с 5% до 20% — редкая и понятная цифра",
+   "Запустил направление с нуля и довёл его долю в портфеле до 20% за первый месяц",
+   "Почти четыре года в Сбербанке на активном привлечении, победитель конкурса среди 500+ сотрудников",
+   "Внедрял аналитику канала и переписывал скрипты — системный подход к воронке"
+  ],
+  "risks": [
+   "Заместитель начальника отдела: скрипты и регламенты он пишет для команды, а не только для себя",
+   "Портфель с оборотом 100+ млн в месяц — калибр партнёра выше нашего",
+   "Четыре года на одном месте в управленческой роли — риск, что обратно в поле не захочет",
+   "Ожидания по деньгам не названы"
+  ],
+  "score": 6.7,
+  "tier": "B"
+ },
+ {
+  "code": "CV5",
+  "role": "Менеджер по работе с партнёрами",
+  "company": "СКБ Контур (ИП) · ранее Яндекс Команда для бизнеса",
+  "pay": "не указаны",
+  "hunting": 2,
+  "mass": 2,
+  "sales": 2,
+  "solo": 4,
+  "verdict": "Резюме состоит из одних обязанностей: привлечение, сопровождение, координация, анализ эффективности. Ни одной цифры — ни партнёров, ни выручки, ни плана — за два места и три с половиной года работы.",
+  "ev": "Холодный поиск не упомянут ни разу. Есть «привлечение новых партнёров» и «поиск новых возможностей для масштабирования», но без источников, инструментов, темпа и конверсий.",
+  "mass_note": "В Яндексе прямо написано про привлечение и развитие крупных партнёров и стратегические отношения. Масштаб и калибр партнёра обратны нужному, а в текущем месте калибр вообще не указан.",
+  "plus": [
+   "Партнёрское направление как основная специализация последние три с половиной года",
+   "Опыт в Яндексе на старшей позиции по работе с партнёрами",
+   "Полный цикл от переговоров до запуска совместных проектов заявлен"
+  ],
+  "risks": [
+   "Ни одной цифры результата во всём резюме",
+   "Холодный поиск не упомянут ни разу",
+   "В Яндексе работала со стратегическими и крупными партнёрами",
+   "Текущее место оформлено на ИП — стоит уточнить, что за формат работы"
+  ],
+  "score": 4.8,
+  "tier": "C"
+ },
+ {
+  "code": "CV3",
+  "role": "Менеджер по развитию бизнеса и партнёрств",
+  "company": "Т-Банк · ранее Яндекс, ivi",
+  "pay": "не указаны",
+  "hunting": 1.5,
+  "mass": 1,
+  "sales": 3.5,
+  "solo": 4,
+  "verdict": "Сильный профиль стратегических партнёрств: юнит-экономика, влияние на P&L, переговоры с топ-ЛПР, M&A-инициативы. Для нашей задачи это противоположный полюс — партнёры там Делимобиль, Ozon, М.Видео и X5, а холодного поиска нет вовсе.",
+  "ev": "Холодный аутрич в резюме отсутствует полностью. Партнёрства запускались как 3P-инициативы с проверкой гипотез тестовыми запусками и A/B-тестами, то есть через продуктовую механику, а не через обзвон.",
+  "mass_note": "Партнёры — каршеринг, ритейл, HoReCa-сети, банки и маркетплейсы федерального уровня: М.Видео, Ozon, Яндекс Маркет, Т-Банк, ВТБ, X5. Единицы крупнейших игроков вместо потока мелких.",
+  "plus": [
+   "Считает юнит-экономику партнёрства и влияние на P&L — редкий навык в выборке",
+   "Продажи подписки через партнёров выросли на 150% год к году, дважды побила рекорд компании",
+   "Проверяет гипотезы тестовыми запусками и A/B-тестами",
+   "Опыт в трёх сильных продуктовых компаниях подряд"
+  ],
+  "risks": [
+   "Холодного поиска нет вообще — другая профессия",
+   "Партнёры федерального калибра, цикл длинный, сделки штучные",
+   "Много стратегии, дискавери и M&A — то, что у нас уже сделано",
+   "Коучинг ICF в дополнительном образовании — возможен разворот карьеры в сторону развития людей"
+  ],
+  "score": 4.5,
+  "tier": "C"
+ }
+];
+const CVLINK = {
+ "CV1": "15n5961RVJcFHVYBgLluHo2pmOTRpAOYS",
+ "CV2": "1M29MUTV0qGIOFIHmnOgxyrjy93r8FeqY",
+ "CV3": "1LM59EqurP-Hsr8P4I2GjrmIPfbRG5g01",
+ "CV4": "1pKJv9zvpQlwN3v-jsTcxpvCbGkZgpp4V",
+ "CV5": "15zLyLJm-GuFWJaoCY_LcrqLOztl1xme1",
+ "CV6": "1g61C0OpWVDQHuzrmk1RlFlDJ-uvzpOpO",
+ "CV7": "1HpP5iTpP3EZKHfoNmnDyLLDttHlQmcDl",
+ "CV8": "1DaK_u6VhdwNsuTBaW0OubLwgKog6nTvx",
+ "CV9": "1rH-VbOlKTFOQKTdQOpd2OeKXZD1vZ6gO"
+};
+
+const LABELS = ["Холодный аутрич потоком", "Мелкий партнёр и короткий цикл", "Продажная хватка", "Личный вклад"];
+const state = { tier: "all" };
+const tbody = document.getElementById("tbody");
+const emptyEl = document.getElementById("empty");
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function cvUrl(code) {
+  const id = CVLINK[code];
+  return id ? "https://drive.google.com/file/d/" + id + "/view" : null;
+}
+function segs(v) {
+  let out = "";
+  for (let i = 1; i <= 5; i++) out += '<i class="' + (v >= i - 0.4 ? "on" : "") + '"></i>';
+  return '<span class="seg" aria-hidden="true">' + out + "</span>";
+}
+function fmt(n) { return String(n).replace(".", ","); }
+
+function render() {
+  const rows = DATA.filter(d => state.tier === "all" || d.tier === state.tier);
+  tbody.innerHTML = rows.map(d => {
+    const vals = [d.hunting, d.mass, d.sales, d.solo];
+    const bars = vals.map((v, k) => '<div class="bar"><span>' + LABELS[k] + "</span>" + segs(v) + "</div>").join("");
+    const plus = d.plus.map(t => "<li>" + esc(t) + "</li>").join("");
+    const risks = d.risks.map(t => "<li>" + esc(t) + "</li>").join("");
+    const url = cvUrl(d.code);
+    const cell = url
+      ? '<a class="cvlink" href="' + url + '" target="_blank" rel="noopener">PDF ↗</a>'
+      : '<span class="money">нет файла</span>';
+    const btn = url
+      ? '<a class="cvbtn" href="' + url + '" target="_blank" rel="noopener">Открыть резюме ' + esc(d.code) + " ↗</a>"
+      : "";
+    return (
+      '<tr class="row t-' + d.tier + '" tabindex="0" role="button" aria-expanded="false">' +
+        '<td><div class="who"><span class="rank">' + (DATA.indexOf(d) + 1) + "</span>" +
+          '<span class="who-text"><b>' + esc(d.code) + " · " + esc(d.role) + "</b><span>" + esc(d.company) +
+          (d.flag ? ' <i class="flagmark">· требует решения</i>' : "") +
+          "</span></span></div></td>" +
+        "<td>" + cell + "</td>" +
+        '<td><span class="money">' + esc(d.pay) + "</span></td>" +
+        '<td class="score"><b>' + fmt(d.score) + '</b><i> / 10</i></td>' +
+        '<td><span class="tier ' + d.tier + '">' + d.tier + "</span></td>" +
+        '<td><span class="chev" aria-hidden="true">▶</span></td>' +
+      "</tr>" +
+      '<tr class="detail" hidden><td colspan="6"><div class="panel"><div>' +
+        '<p class="verdict">' + esc(d.verdict) + "</p>" +
+        (d.flag ? '<div class="block warn"><h4>Требует отдельного решения</h4><p>' + esc(d.flag) + "</p></div>" : "") +
+        '<div class="block"><h4>Чем подтверждён холодный поиск</h4><p>' + esc(d.ev) + "</p></div>" +
+        '<div class="block"><h4>Массовость и калибр партнёра</h4><p>' + esc(d.mass_note) + "</p></div>" +
+        '<div class="pm"><div class="p"><h4>Сильные стороны</h4><ul>' + plus + "</ul></div>" +
+        '<div class="m"><h4>Риски</h4><ul>' + risks + "</ul></div></div>" +
+      '</div><div class="bars"><p>Оценка по критериям</p>' + bars + btn + "</div></div></td></tr>"
+    );
+  }).join("");
+  emptyEl.hidden = rows.length > 0;
+}
+
+function toggle(row) {
+  const detail = row.nextElementSibling;
+  const open = !detail.hidden;
+  detail.hidden = open;
+  row.classList.toggle("open", !open);
+  row.setAttribute("aria-expanded", String(!open));
+}
+
+tbody.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const row = e.target.closest("tr.row");
+  if (row) toggle(row);
+});
+tbody.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const row = e.target.closest("tr.row");
+  if (row) { e.preventDefault(); toggle(row); }
+});
+
+document.querySelectorAll(".chips").forEach(box => {
+  const key = box.id.replace("f-", "");
+  box.addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    state[key] = btn.dataset.v;
+    box.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+
+document.getElementById("s-a").textContent = DATA.filter(d => d.tier === "A").length;
+document.getElementById("s-b").textContent = DATA.filter(d => d.tier === "B").length;
+document.getElementById("s-c").textContent = DATA.filter(d => d.tier === "C").length;
+render();
+</script>
+</body>
+</html>
